@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nilay!</title>
+    <!-- Lottie player -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="assets/music/happy-birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Voice Wish -->
+    <audio id="voiceWish">
+        <source src="assets/music/voice-wish.mp3" type="audio/mpeg">
+    </audio>
+</head>
+
+<body>
+    <!-- Custom cursor -->
+    <div class="custom-cursor" id="customCursor">
+        <div class="cursor-main">🎀</div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" data-section="0"></div>
+        <div class="nav-dot" data-section="1"></div>
+        <div class="nav-dot" data-section="2"></div>
+        <div class="nav-dot" data-section="3"></div>
+        <div class="nav-dot" data-section="4"></div>
+        <div class="nav-dot" data-section="5"></div>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="section welcome-screen active" id="section-0">
+        <div class="content">
+            <h1 class="welcome-title">🎉 Happy Birthday Nilay! 🎂</h1>
+            <p class="welcome-subtitle">Get ready for the magical celebration✨</p>
+            <button class="continue-btn" onclick="nextSection()">Yayyyyyyyyyyyyyyyyyyyyyy! ✨</button>
+        </div>
+    </section>
+
+    <!-- Unlock to Reveal Game Section -->
+    <section class="section unlock-game" id="section-1">
+        <h2 class="section-title">Unlock Your Special Day!</h2>
+        <div class="lock-container">
+            <div class="lock" id="lockEmoji">🔒</div>
+            <div class="unlock-instruction">Keep clicking the lock to reveal your surprise!</div>
+            <div class="unlock-progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cake Section -->
+    <section class="section cake-section" id="section-2">
+        <h2 class="section-title" id="cakeTitle">Here's a cake for you!</h2>
+        <div class="cake-container" id="cakeContainer">
+            <!-- Lottie Cake Animation - Made Larger -->
+            <lottie-player id="birthdayCake" src="assets/animations/birthday-cake.json" background="transparent" speed="1" style="width: 500px; height: 500px;" loop autoplay>
+            </lottie-player>
+        </div>
+        <button class="blow-btn" id="blowButton" onclick="blowCandles()">Blow the Candles & Make Magic!</button>
+
+        <!-- Lottie Gift animation that appears after cake disappears - Made Larger and Hidden Initially -->
+        <div class="gift-lottie" id="giftBox" onclick="openGift()" style="display: none;">
+            <lottie-player id="birthdayGiftsLottie" src="assets/animations/birthday-gifts.json" background="transparent" speed="1" style="width: 550px; height: 550px;" loop autoplay>
+            </lottie-player>
+        </div>
+    </section>
+    <!-- Gift/Poetry Section -->
+    <section class="section gift-section" id="section-3">
+        <h2 class="section-title">A Poetry by me!</h2>
+        <div class="poetry-container" id="poetryContainer">
+            <div class="poetry-background">
+                <img src="assets/images/handwritten-poetry.png" alt="Handwritten Poetry" class="poetry-image" id="poetryImage">
+            </div>
+        </div>
+        <button class="continue-btn" onclick="nextSection()">Continue to Final Message! ✨</button>
+    </section>
+
+    <!-- Final Message Section -->
+    <section class="section final-section" id="section-5">
+        <h2 class="section-title"></h2>
+        <div class="celebration-container">
+            <div class="dancing-emoji">🎉</div>
+            <div class="dancing-emoji" style="animation-delay: 0.5s;">💖</div>
+            <div class="dancing-emoji" style="animation-delay: 1s;">🎂</div>
+            <div class="dancing-emoji" style="animation-delay: 1.5s;">✨</div>
+            <div class="dancing-emoji" style="animation-delay: 2s;">🍫</div>
+        </div>
+        <div class="final-message">
+            <p>That beautiful smile you're wearing right now... </p>
+            <p>keep it shining as bright as it is now! ✨</p>
+            <p>May every day ahead be filled with the same joy. 💫</p>
+            <p class="final-wish">Once again Happy Birthday, Nilay! 🎉🎂💖✨</p>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
